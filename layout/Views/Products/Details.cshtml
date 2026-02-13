@@ -1,0 +1,18 @@
+﻿@model layout.Models.Product
+@{
+    ViewData["Title"] = "Details";
+}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h4 class="mb-3">Product Details</h4>
+
+        <div><b>Id:</b> @Model.Id</div>
+        <div><b>Name:</b> @Model.Name</div>
+        <div><b>Price:</b> @Model.Price</div>
+        <div><b>Description:</b> @Model.Description</div>
+
+        <hr />
+        <a class="btn btn-outline-secondary" asp-action="Index">Back</a>
+    </div>
+</div>

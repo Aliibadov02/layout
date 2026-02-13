@@ -1,0 +1,17 @@
+﻿@{
+    ViewData["Title"] = "State Demo";
+}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h4 class="mb-3">ViewData / ViewBag / TempData</h4>
+
+        <div class="alert alert-secondary">
+            <div><b>ViewData:</b> @ViewData["VD"]</div>
+            <div><b>ViewBag:</b> @ViewBag.VB</div>
+            <div><b>TempData:</b> @TempData["TempOnce"]</div>
+        </div>
+
+        <a class="btn btn-primary" asp-action="GoTemp">TempData Redirect nümunəsi</a>
+    </div>
+</div>

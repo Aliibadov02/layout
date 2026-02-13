@@ -1,0 +1,55 @@
+﻿@using layout.Models
+@model List<Product>
+@{
+    ViewData["Title"] = "By Price";
+}
+
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <h4 class="mb-3">Filter by price</h4>
+
+        <form method="get" class="row g-2 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label">Min</label>
+                <input class="form-control" name="min" value="@ViewBag.Min" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Max</label>
+                <input class="form-control" name="max" value="@ViewBag.Max" />
+            </div>
+            <div class="col-md-4">
+                <button class="btn btn-primary w-100">Apply</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <div class="text-muted mb-2">Result: @Model.Count item</div>
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Name</th>
+                    <th class="text-end">Price</th>
+                    <th class="text-end">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model)
+                {
+                    <tr>
+                        <td>@p.Id</td>
+                        <td>@p.Name</td>
+                        <td class="text-end">@p.Price</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-secondary"
+                               asp-action="Details" asp-route-id="@p.Id">GetById</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

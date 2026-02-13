@@ -1,0 +1,15 @@
+﻿@{
+    ViewData["Title"] = "Temp Result";
+}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h4 class="mb-3">Redirect sonrası TempData</h4>
+
+        <div class="alert alert-success">
+            @TempData["Result"]
+        </div>
+
+        <a class="btn btn-outline-secondary" asp-action="Index">Back</a>
+    </div>
+</div>
